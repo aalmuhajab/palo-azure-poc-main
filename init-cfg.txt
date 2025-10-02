@@ -1,0 +1,2 @@
+type=dhcp-client
+op-command-modes=mgmt-interface-swap

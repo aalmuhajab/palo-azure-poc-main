@@ -1,0 +1,67 @@
+# Example terraform.tfvars file for Azure deployment
+# Copy this file to terraform.tfvars and fill in your specific values
+
+#--------------------------------------------------------------
+# General Azure Configuration
+#--------------------------------------------------------------
+azure_region        = "East US"  # Change to your preferred Azure region
+availability_zones  = ["1", "2"]  # Available zones in the selected region
+resource_group_name = "palo-azure-inspection-rg"
+
+#--------------------------------------------------------------
+# VNet Configuration
+#--------------------------------------------------------------
+security_vnet_name = "security-vnet"
+security_vnet_cidr = "10.11.0.0/16"
+
+spoke_a_vnet_name = "spoke-a-vnet" 
+spoke_a_vnet_cidr = "10.12.0.0/16"
+
+spoke_b_vnet_name = "spoke-b-vnet"
+spoke_b_vnet_cidr = "10.13.0.0/16"
+
+#--------------------------------------------------------------
+# Security VNet Subnet Configuration
+#--------------------------------------------------------------
+security_vnet_mgmt_subnet_cidrs   = ["10.11.0.0/24", "10.11.1.0/24"]
+security_vnet_gwlb_subnet_cidrs   = ["10.11.2.0/24", "10.11.3.0/24"]  
+security_vnet_public_subnet_cidrs = ["10.11.4.0/24", "10.11.5.0/24"]
+security_vnet_gateway_subnet_cidr = "10.11.6.0/24"  # For VPN/ExpressRoute gateway
+
+#--------------------------------------------------------------
+# Spoke VNet Subnet Configuration  
+#--------------------------------------------------------------
+spoke_a_app_subnet_cidrs = ["10.12.0.0/24", "10.12.1.0/24"]
+spoke_b_app_subnet_cidrs = ["10.13.0.0/24", "10.13.1.0/24"]
+
+#--------------------------------------------------------------
+# Palo Alto Firewall Configuration
+#--------------------------------------------------------------
+palo_vm_size    = "Standard_D3_v2"  # Change based on performance requirements
+palo_version    = "10.2.3"
+palo_sku        = "byol"  # Options: byol, bundle1, bundle2
+admin_username  = "panadmin"
+admin_password  = ""  # Leave empty to auto-generate a secure password
+
+#--------------------------------------------------------------
+# Bootstrap Configuration
+#--------------------------------------------------------------
+# Storage account name must be globally unique
+bootstrap_storage_account = "palobootstrap12345"  # Change to a unique name
+bootstrap_share_name      = "bootstrap"
+
+#--------------------------------------------------------------
+# Tags Configuration
+#--------------------------------------------------------------
+environment = "dev"        # Environment name: dev, test, prod, etc.
+project     = "palo-azure-inspection"  # Project name for resource tagging
+
+# Common tags applied to all resources
+common_tags = {
+  Owner         = "NetworkTeam"
+  Department    = "Security"
+  Application   = "Palo Alto Firewall"
+  CostCenter    = "12345"
+  BusinessUnit  = "IT Security"
+  Environment   = "Development"
+}
